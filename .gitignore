@@ -4,3 +4,4 @@ __pycache__/
 digest.html
 digest_python.html
 daily-jobs.yml
+.pytest_cache/

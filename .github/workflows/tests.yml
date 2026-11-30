@@ -1,0 +1,23 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]      # the daily bot commits are tagged [skip ci], so they don't trigger this
+  pull_request:
+  workflow_dispatch: {}
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"   # same version the daily digest runs on
+
+      - name: Install deps
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Run tests
+        run: pytest -q
