@@ -152,3 +152,7 @@ Only remote, India-eligible postings are kept from these feeds.
   instead of being converted to UTC; this can shift the recency bonus by a few hours.
 - Every fresh job is marked as seen, including ones ranked below the top-N cut,
   so a long-tail job that didn't make today's email won't appear tomorrow either.
+
+## License
+
+[MIT](LICENSE) © 2026 Aditya Soni
