@@ -2,7 +2,7 @@ import datetime as dt
 
 import pytest
 
-from dailyjobs import sources
+from dailyjobs import ats, sources
 from dailyjobs.ats import _parse_companies_file, _rewrite_companies_file
 from dailyjobs.gemini import parse_annotations
 from dailyjobs.util import parse_date, strip_html
@@ -70,3 +70,16 @@ def test_fetch_remoteok_skips_legal_notice_and_normalizes(monkeypatch):
         "location": "Worldwide", "posted": dt.datetime(2026, 11, 29, 10, 15),
         "description": "pytest", "source": "RemoteOK",
     }]
+
+
+@pytest.mark.parametrize("categories,expected", [
+    ({"location": "Remote - India"}, "Remote - India"),          # no allLocations key
+    ({"location": "San Francisco", "allLocations": ["San Francisco", "Remote"]}, "San Francisco"),
+    ({"location": "", "allLocations": ["Berlin", "Remote"]}, "Berlin"),
+    ({}, ""),
+])
+def test_lever_location_uses_location_then_all_locations(monkeypatch, categories, expected):
+    payload = [{"text": "SDET", "hostedUrl": "https://l/1", "categories": categories,
+                "createdAt": 1764411300000, "descriptionPlain": "pytest"}]
+    monkeypatch.setattr(ats.requests, "get", lambda *a, **k: FakeResponse(payload))
+    assert ats._lever_fetch("acme")[0]["location"] == expected

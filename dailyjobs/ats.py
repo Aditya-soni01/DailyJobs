@@ -61,7 +61,8 @@ def _lever_fetch(slug):
     out = []
     for j in data:
         cats = j.get("categories", {})
-        location = cats.get("location", "") or cats.get("allLocations", [""])[0] if cats.get("allLocations") else ""
+        all_locations = cats.get("allLocations") or []
+        location = cats.get("location", "") or (all_locations[0] if all_locations else "")
         out.append({
             "title": j.get("text", ""),
             "company": slug,
